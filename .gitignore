@@ -1,0 +1,9 @@
+*.dll
+*.dll.disabled
+*.obj
+*.lib
+*.exp
+*.pdb
+*.install.json
+VODKA-KBM-install-*.json.bak
+bindings-before-*.ini
