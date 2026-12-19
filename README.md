@@ -28,6 +28,16 @@ $vodka = 'C:\Path\To\VODKA'
 .\Manage-VODKA-KBM.ps1 Calibrate -LauncherDirectory $vodka -MouseDpi 800 -CentimetersPerTurn 44.13
 ```
 
+## 让 Agent 安装并验证模组
+
+把下面这段发给能访问你这台 Windows 电脑和 PowerShell 的 Codex 或其他 Agent。Agent 负责安装和核对，游戏启动时由 VODKA 加载插件 DLL。
+
+> 请把 [VODKA-KBM](https://github.com/Hd-yyt/vodka-kbm) 安装到我正在使用的 VODKA 上。先通过我平时用的启动器或快捷方式找到实际的 `launcher-config.json`，核对里面的 `paths.larpExe` 和 `paths.bindings`。从同一个 GitHub Release 下载 Windows x64 ZIP 和 `SHA256SUMS.txt`，核对 SHA-256 后再解压。请保留现有动作键、灵敏度、画质、帧生成和存档。安装后告诉我插件位置、键位备份位置，以及哪些项目已经验证。
+
+1. 游戏和启动器退出后，在解压目录运行 `Manage-VODKA-KBM.ps1 Install -LauncherDirectory <实际的启动器目录>`。如果配置关闭了原生模组，先说明这个状态，由用户决定是否启用。
+2. 用相同的 `-LauncherDirectory` 运行 `Status`。`ModInstalled` 显示安装状态。若用户也请你启动游戏验证，就在这次启动日志中查找 `Mod VODKA-KBM loaded`。当 `DisableIme=1` 时，再找 `VODKA-KBM: process IME disabled`，确认 Windows 接受了游戏进程的输入法设置。
+3. 有问题时，退出游戏和启动器，再用相同路径运行 `Restore`。脚本会停用插件，并回退仍与安装记录一致的绑定改动。
+
 ## 从源码构建
 
 在 Visual Studio 或 Build Tools 的 **x64 Native Tools Command Prompt** 中运行 `build.cmd`。脚本使用 MSVC 和 Windows SDK，在仓库根目录生成 `VODKA-KBM.dll`。生成后可使用上面的安装命令。
