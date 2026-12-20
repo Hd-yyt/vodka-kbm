@@ -28,6 +28,10 @@ $vodka = 'C:\Path\To\VODKA'
 .\Manage-VODKA-KBM.ps1 Calibrate -LauncherDirectory $vodka -MouseDpi 800 -CentimetersPerTurn 44.13
 ```
 
+## 键位说明
+
+[当前键鼠操作表](KEYBINDS.md)列出了实际加载的键位、载具按键、小游戏和 VODKA 快捷键。游戏内可用 **F10 → 键位绑定** 查看自己的配置。
+
 ## 让 Agent 安装并验证模组
 
 把下面这段发给能访问你这台 Windows 电脑和 PowerShell 的 Codex 或其他 Agent。Agent 负责安装和核对，游戏启动时由 VODKA 加载插件 DLL。
